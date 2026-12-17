@@ -1,0 +1,21 @@
+name: BTC 15m alerts
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run BTC check
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PRICE_LEVELS: ""
+          MOVE_PCT: "1.0"
+          TEST: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python3 btc_check.py
